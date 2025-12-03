@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cita Registrada</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+
+<header>
+  <h1>CesarTeeth</h1>
+  <nav>
+    <a href="/">Inicio</a>
+    <a href="/consultorios">Consultorios</a>
+    <a href="/precios">Precios</a>
+  </nav>
+</header>
+
+<section id="inicio">
+  <div class="intro">
+    <h2>✅ Cita registrada correctamente</h2>
+    <p>Gracias por agendar tu cita. Aquí tienes los detalles:</p>
+  </div>
+
+  <%
+    function formatFecha(fecha) {
+      const f = new Date(fecha);
+      const y = f.getFullYear();
+      const m = String(f.getMonth() + 1).padStart(2, "0");
+      const d = String(f.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatHora(hora) {
+      return hora.substring(0,5); // "11:00:00" → "11:00"
+    }
+  %>
+
+  <div class="card" style="max-width: 500px; margin: auto; text-align: left;">
+    <p><strong>Nombre:</strong> <%= cita.nombre %></p>
+    <p><strong>Correo:</strong> <%= cita.correo %></p>
+    <p><strong>Fecha:</strong> <%= formatFecha(cita.fecha) %></p>
+    <p><strong>Hora:</strong> <%= formatHora(cita.hora) %></p>
+    <p><strong>Servicio:</strong> <%= cita.servicio %></p>
+  </div>
+
+  <hr style="margin: 40px 0;">
+
+  <h2 style="text-align:center;">📅 Todas las citas registradas</h2>
+
+  <table style="width:90%; margin:auto; border-collapse: collapse;">
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Correo</th>
+      <th>Fecha</th>
+      <th>Hora</th>
+      <th>Servicio</th>
+    </tr>
+
+    <% citas.forEach(c => { %>
+      <tr>
+        <td><%= c.id %></td>
+        <td><%= c.nombre %></td>
+        <td><%= c.correo %></td>
+        <td><%= formatFecha(c.fecha) %></td>
+        <td><%= formatHora(c.hora) %></td>
+        <td><%= c.servicio %></td>
+      </tr>
+    <% }) %>
+  </table>
+</section>
+
+<footer>
+  © 2025 CesarTeeth | Cesar Luis Gutiérrez Sánchez
+</footer>
+
+</body>
+</html>

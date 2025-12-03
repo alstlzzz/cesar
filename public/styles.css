@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500;600&display=swap');
+
+/* General */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: #ffffff;
+  color: #1b4d3e;
+}
+
+/* Navbar */
+header {
+  background-color: #1b4d3e;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+nav a:hover, nav a.active {
+  color: #b2f2bb;
+}
+
+/* Secciones */
+section {
+  padding: 3rem 2rem;
+  max-width: 1000px;
+  margin: auto;
+}
+
+section h2 {
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #1b4d3e;
+  position: relative;
+}
+
+section h2::after {
+  content: "";
+  width: 60px;
+  height: 3px;
+  background: #1b4d3e;
+  display: block;
+  margin: 0.5rem auto;
+  border-radius: 3px;
+}
+
+/* Inicio */
+.intro {
+  text-align: center;
+  padding-top: 2rem;
+}
+
+.intro p {
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 1rem auto 2rem;
+  color: #2d6a4f;
+}
+
+/* Formulario */
+form {
+  background: #f8fff8;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+form label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  color: #1b4d3e;
+}
+
+form input, form select {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #b7e4c7;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-family: inherit;
+}
+
+form button {
+  background-color: #1b4d3e;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+form button:hover {
+  background-color: #2d6a4f;
+}
+
+/* Consultorios */
+.consultorios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: #f8fff8;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+  color: #1b4d3e;
+}
+
+.card p {
+  color: #2d6a4f;
+  font-size: 0.95rem;
+}
+
+/* Precios */
+.precios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.precio {
+  background: #f8fff8;
+  border-radius: 12px;
+  padding: 2rem 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.precio h3 {
+  color: #1b4d3e;
+  margin-bottom: 0.5rem;
+}
+
+.precio p {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #2d6a4f;
+}
+
+/* Footer */
+footer {
+  background-color: #1b4d3e;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+}
+/* ----- CONFIRMACIÓN DE CITA ----- */
+
+.confirmacion-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem;
+  text-align: center;
+}
+
+.card-confirmacion {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+}
+
+.card-confirmacion h2 {
+  color: #0077b6;
+  margin-bottom: 1rem;
+}
+
+.detalle-cita {
+  text-align: left;
+  margin: 1rem auto;
+  max-width: 350px;
+  font-size: 1.1rem;
+}
+
+.tabla-citas {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.tabla-citas th {
+  background: #0077b6;
+  color: white;
+  padding: 12px;
+}
+
+.tabla-citas td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+.tabla-citas tr:nth-child(even) {
+  background: #f7f7f7;
+}
+
+.subtitulo {
+  color: #0077b6;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
